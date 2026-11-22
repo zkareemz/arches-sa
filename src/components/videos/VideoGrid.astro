@@ -97,9 +97,8 @@ const fallbackCount = limit ?? renderedVideos.length;
         typeof history.state === "object" && history.state !== null
           ? (history.state as Record<string, unknown>)
           : {};
-      const navigationEntry = performance.getEntriesByType(
-        "navigation",
-      )[0] as PerformanceNavigationTiming | undefined;
+      const navigationEntry = performance.getEntriesByType("navigation")[0] as
+        PerformanceNavigationTiming | undefined;
       const navigationType = navigationEntry?.type;
       const savedSelection = existingState[stateKey];
       const savedCards =

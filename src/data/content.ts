@@ -1,3 +1,8 @@
+import type { PrivacyContent } from "./privacyData";
+
+import { privacyAr, privacyEn } from "./privacyData";
+
+export type { PrivacyContent };
 export type Locale = "ar" | "en";
 
 export interface NavItem {
@@ -153,12 +158,7 @@ export interface SiteContent {
     contact: string;
     related: string;
   };
-  privacy: {
-    title: string;
-    intro: string;
-    analytics: string;
-    video: string;
-  };
+  privacy: PrivacyContent;
   award: {
     eyebrow: string;
     title: string;
@@ -550,14 +550,7 @@ const ar: SiteContent = {
     contact: "ناقش مشروعك معنا",
     related: "اكتشفوا المزيد من مشاريعنا",
   },
-  privacy: {
-    title: "الخصوصية",
-    intro: "نحترم خصوصيتك ونوضح هنا ما يحدث عند استخدام هذا الموقع.",
-    analytics:
-      "قد يستخدم الموقع Plausible Analytics لقياس الزيارات والتفاعلات بصورة إجمالية عند تفعيل الخدمة في إعدادات النشر. لا تُحمّل أداة التحليلات عند عدم ضبط الإعداد.",
-    video:
-      "تُخزّن صور معاينة الفيديو على هذا الموقع. لا يتصل المشغل بخدمات YouTube إلا بعد اختيارك تشغيل الفيديو، وعندها تنطبق سياسات YouTube على تشغيله.",
-  },
+  privacy: privacyAr,
   award: {
     eyebrow: "تقدير وتميّز",
     title: "جوائزنا",
@@ -952,15 +945,7 @@ const en: SiteContent = {
     contact: "Discuss your project",
     related: "Explore more projects",
   },
-  privacy: {
-    title: "Privacy",
-    intro:
-      "We respect your privacy and explain here what happens when you use this site.",
-    analytics:
-      "The site may use Plausible Analytics to measure visits and interactions in aggregate when enabled in the deployment settings. The analytics script is not loaded when that setting is absent.",
-    video:
-      "Video preview images are stored on this site. The player connects to YouTube only after you choose to play a video; YouTube's policies then apply to playback.",
-  },
+  privacy: privacyEn,
   award: {
     eyebrow: "Recognition",
     title: "Our awards",

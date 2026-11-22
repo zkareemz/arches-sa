@@ -57,17 +57,13 @@ const { darkLabel, lightLabel, systemLabel, class: className } = Astro.props;
   }
 
   @media (prefers-color-scheme: dark) {
-    :global(
-        html:not(:has(> head > meta[name="color-scheme"][content="light"]))
-      )
+    :global(html:not(:has(> head > meta[name="color-scheme"][content="light"])))
       [data-theme-icon="moon"] {
       opacity: 0;
       transform: scale(0.75);
     }
 
-    :global(
-        html:not(:has(> head > meta[name="color-scheme"][content="light"]))
-      )
+    :global(html:not(:has(> head > meta[name="color-scheme"][content="light"])))
       [data-theme-icon="sun"] {
       opacity: 1;
       transform: scale(1);

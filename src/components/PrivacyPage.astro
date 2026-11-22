@@ -7,53 +7,545 @@ interface Props {
 }
 
 const { content, class: className } = Astro.props;
+const locale = content.dir === "rtl" ? "ar" : "en";
+const p = content.privacy;
 ---
 
-<section
-  class:list={[
-    "mx-auto",
-    "w-full",
-    "max-w-4xl",
-    "px-6",
-    "pb-24",
-    "pt-32",
-    "sm:px-10",
-    "sm:pb-32",
-    "sm:pt-40",
-    className,
-  ]}
->
-  <header class:list={["mb-12", "max-w-3xl", "sm:mb-16"]}>
-    <h1
-      class:list={[
-        "text-4xl",
-        "font-light",
-        "tracking-tight",
-        "text-heading",
-        "sm:text-6xl",
-      ]}
+<article class:list={["bg-page text-heading min-h-screen", className]}>
+  <header
+    class:list={[
+      "mx-auto max-w-5xl px-6 pt-32 pb-12 sm:px-10 sm:pt-40 sm:pb-16",
+    ]}
+  >
+    <!-- Breadcrumb -->
+    <nav
+      aria-label={content.ui.breadcrumb}
+      class:list={["mb-8 text-sm text-copy"]}
     >
-      {content.privacy.title}
-    </h1>
+      <ol class:list={["flex flex-wrap items-center gap-3"]}>
+        <li>
+          <a
+            href={locale === "ar" ? "/" : "/en/"}
+            class:list={["hover:text-clay-600 transition-colors"]}
+          >
+            {content.ui.home}
+          </a>
+        </li>
+        <li aria-hidden="true" class:list={["text-quill-gray-400"]}>/</li>
+        <li aria-current="page" class:list={["text-heading font-medium"]}>
+          {p.title}
+        </li>
+      </ol>
+    </nav>
+
+    <!-- Eyebrow & Main Title -->
     <p
       class:list={[
-        "mt-5",
-        "text-base",
-        "leading-8",
-        "text-muted",
-        "sm:text-lg",
+        "text-xs font-semibold tracking-wider uppercase text-clay-600 mb-3",
       ]}
     >
-      {content.privacy.intro}
+      {p.eyebrow}
     </p>
+
+    <h1
+      class:list={[
+        "text-3xl font-light tracking-tight text-heading sm:text-5xl lg:text-6xl text-balance",
+      ]}
+    >
+      {p.title}
+    </h1>
+
+    <p
+      class:list={[
+        "mt-6 text-lg sm:text-xl leading-relaxed text-copy max-w-3xl",
+      ]}
+    >
+      {p.subtitle}
+    </p>
+
+    <!-- Metadata & Compliance Badges -->
+    <div
+      class:list={[
+        "mt-8 flex flex-wrap items-center gap-3 pt-6 border-t border-rule text-xs sm:text-sm text-muted",
+      ]}
+    >
+      <span
+        class:list={[
+          "inline-flex items-center gap-2 rounded-full bg-surface px-3.5 py-1.5 border border-rule font-medium text-heading",
+        ]}
+      >
+        <span
+          class:list={["h-2 w-2 rounded-full bg-emerald-500 animate-pulse"]}
+          aria-hidden="true"></span>
+        <span>{p.lastUpdatedLabel}: {p.lastUpdated}</span>
+      </span>
+
+      <span
+        class:list={[
+          "inline-flex items-center rounded-full bg-surface px-3.5 py-1.5 border border-rule text-copy",
+        ]}
+      >
+        PDPL (KSA)
+      </span>
+      <span
+        class:list={[
+          "inline-flex items-center rounded-full bg-surface px-3.5 py-1.5 border border-rule text-copy",
+        ]}
+      >
+        GDPR (EU)
+      </span>
+      <span
+        class:list={[
+          "inline-flex items-center rounded-full bg-surface px-3.5 py-1.5 border border-rule text-copy",
+        ]}
+      >
+        CCPA / CPRA (US)
+      </span>
+    </div>
+
+    <!-- Standards Overview Cards -->
+    <div
+      class:list={[
+        "mt-10 rounded-2xl bg-surface p-6 sm:p-8 border border-rule",
+      ]}
+    >
+      <p class:list={["text-sm sm:text-base text-copy leading-relaxed mb-6"]}>
+        {p.standardsNotice}
+      </p>
+      <div class:list={["grid grid-cols-1 md:grid-cols-3 gap-4"]}>
+        {
+          p.standards.map((std) => (
+            <div
+              class:list={[
+                "rounded-xl bg-page p-4 border border-rule flex flex-col justify-between",
+              ]}
+            >
+              <h2 class:list={["text-sm font-semibold text-heading mb-2"]}>
+                {std.name}
+              </h2>
+              <p class:list={["text-xs leading-relaxed text-muted"]}>
+                {std.description}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
   </header>
 
-  <div class:list={["space-y-10", "border-t", "border-rule", "pt-10"]}>
-    <p class:list={["text-base", "leading-8", "text-muted", "sm:text-lg"]}>
-      {content.privacy.analytics}
-    </p>
-    <p class:list={["text-base", "leading-8", "text-muted", "sm:text-lg"]}>
-      {content.privacy.video}
-    </p>
+  <!-- Main Content Layout with Sticky Table of Contents -->
+  <div
+    class:list={[
+      "mx-auto max-w-5xl px-6 pb-24 sm:px-10 sm:pb-32",
+      "lg:grid lg:grid-cols-12 lg:gap-12",
+    ]}
+  >
+    <!-- Table of Contents (Sidebar on Desktop, Collapsible/Scroll on Mobile) -->
+    <aside class:list={["lg:col-span-4 mb-12 lg:mb-0"]}>
+      <div
+        class:list={[
+          "lg:sticky lg:top-28 rounded-2xl bg-surface p-6 border border-rule",
+        ]}
+      >
+        <h2
+          class:list={[
+            "text-base font-medium text-heading mb-4 pb-3 border-b border-rule flex items-center justify-between",
+          ]}
+        >
+          <span>{p.tocTitle}</span>
+          <span class:list={["text-xs text-muted font-mono"]}>
+            {p.sections.length}
+            {locale === "ar" ? "أقسام" : "sections"}
+          </span>
+        </h2>
+        <nav aria-label={p.tocTitle}>
+          <ol
+            class:list={["space-y-2 text-sm max-h-[65vh] overflow-y-auto pr-1"]}
+          >
+            {
+              p.sections.map((sec) => (
+                <li>
+                  <a
+                    href={`#${sec.id}`}
+                    class:list={[
+                      "group flex items-start gap-2.5 py-1 text-copy hover:text-clay-600 transition-colors",
+                    ]}
+                  >
+                    <span
+                      class:list={[
+                        "font-mono text-xs text-muted group-hover:text-clay-600 transition-colors shrink-0 pt-0.5",
+                      ]}
+                    >
+                      {sec.number}
+                    </span>
+                    <span class:list={["line-clamp-1 group-hover:underline"]}>
+                      {sec.title}
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+            <li>
+              <a
+                href="#contact"
+                class:list={[
+                  "group flex items-start gap-2.5 py-1 text-copy hover:text-clay-600 transition-colors font-medium",
+                ]}
+              >
+                <span
+                  class:list={[
+                    "font-mono text-xs text-clay-600 shrink-0 pt-0.5",
+                  ]}
+                >
+                  ✓
+                </span>
+                <span class:list={["line-clamp-1 group-hover:underline"]}>
+                  {p.contactBox.title}
+                </span>
+              </a>
+            </li>
+          </ol>
+        </nav>
+      </div>
+    </aside>
+
+    <!-- Detailed Content Sections -->
+    <div class:list={["lg:col-span-8 space-y-16 sm:space-y-20"]}>
+      {
+        p.sections.map((sec) => (
+          <section
+            id={sec.id}
+            class:list={[
+              "scroll-mt-28 border-b border-rule pb-14 last:border-b-0",
+            ]}
+          >
+            {/* Section Header */}
+            <div class:list={["mb-6 flex items-baseline gap-3"]}>
+              <span
+                class:list={[
+                  "font-mono text-sm sm:text-base font-semibold text-clay-600 shrink-0",
+                ]}
+              >
+                {sec.number}
+              </span>
+              <h2
+                class:list={[
+                  "text-2xl sm:text-3xl font-light text-heading tracking-tight",
+                ]}
+              >
+                {sec.title}
+              </h2>
+            </div>
+
+            {/* Paragraphs */}
+            {sec.paragraphs && sec.paragraphs.length > 0 && (
+              <div
+                class:list={[
+                  "space-y-4 text-base sm:text-lg leading-relaxed text-copy",
+                ]}
+              >
+                {sec.paragraphs.map((para) => (
+                  <p>{para}</p>
+                ))}
+              </div>
+            )}
+
+            {/* Bullet Points */}
+            {sec.bullets && sec.bullets.length > 0 && (
+              <ul class:list={["mt-6 space-y-3"]}>
+                {sec.bullets.map((b) => (
+                  <li
+                    class:list={[
+                      "flex items-start gap-3 text-base sm:text-lg leading-relaxed text-copy",
+                    ]}
+                  >
+                    <span
+                      class:list={[
+                        "mt-2 h-1.5 w-1.5 rounded-full bg-clay-600 shrink-0",
+                      ]}
+                      aria-hidden="true"
+                    />
+                    <span>{b}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            {/* Subsections */}
+            {sec.subsections && sec.subsections.length > 0 && (
+              <div class:list={["mt-8 space-y-6"]}>
+                {sec.subsections.map((sub) => (
+                  <div
+                    class:list={[
+                      "rounded-xl bg-surface/50 p-5 sm:p-6 border border-rule/60",
+                    ]}
+                  >
+                    <h3 class:list={["text-lg font-medium text-heading mb-3"]}>
+                      {sub.title}
+                    </h3>
+                    {sub.paragraphs && sub.paragraphs.length > 0 && (
+                      <div
+                        class:list={[
+                          "space-y-3 text-base leading-relaxed text-copy mb-3",
+                        ]}
+                      >
+                        {sub.paragraphs.map((p) => (
+                          <p>{p}</p>
+                        ))}
+                      </div>
+                    )}
+                    {sub.bullets && sub.bullets.length > 0 && (
+                      <ul class:list={["space-y-2.5"]}>
+                        {sub.bullets.map((sb) => (
+                          <li
+                            class:list={[
+                              "flex items-start gap-2.5 text-sm sm:text-base leading-relaxed text-copy",
+                            ]}
+                          >
+                            <span
+                              class:list={[
+                                "mt-2 h-1.5 w-1.5 rounded-full bg-quill-gray-500 shrink-0",
+                              ]}
+                              aria-hidden="true"
+                            />
+                            <span>{sb}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* Table (e.g. Cookies table) */}
+            {sec.table && (
+              <div
+                class:list={[
+                  "mt-8 overflow-hidden rounded-xl border border-rule bg-surface",
+                ]}
+              >
+                {sec.table.caption && (
+                  <div
+                    class:list={[
+                      "px-5 py-3 border-b border-rule bg-page text-xs font-medium text-muted uppercase tracking-wider",
+                    ]}
+                  >
+                    {sec.table.caption}
+                  </div>
+                )}
+                <div class:list={["overflow-x-auto"]}>
+                  <table class:list={["w-full text-start text-sm"]}>
+                    <thead
+                      class:list={[
+                        "border-b border-rule bg-surface/80 text-heading font-medium",
+                      ]}
+                    >
+                      <tr>
+                        {sec.table.headers.map((h) => (
+                          <th
+                            class:list={[
+                              "px-4 py-3 text-start font-medium text-xs sm:text-sm whitespace-nowrap",
+                            ]}
+                          >
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody class:list={["divide-y divide-rule"]}>
+                      {sec.table.rows.map((row) => (
+                        <tr class:list={["hover:bg-page/50 transition-colors"]}>
+                          {row.map((cell, idx) => (
+                            <td
+                              class:list={[
+                                "px-4 py-3.5 text-copy align-top leading-relaxed",
+                                idx === 0
+                                  ? "font-mono text-xs sm:text-sm font-semibold text-heading whitespace-nowrap"
+                                  : "",
+                                idx === 1
+                                  ? "font-mono text-xs text-muted whitespace-nowrap"
+                                  : "",
+                              ]}
+                            >
+                              {cell}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {/* Callout */}
+            {sec.callout && (
+              <div
+                class:list={[
+                  "mt-8 rounded-xl p-5 sm:p-6 border",
+                  sec.callout.type === "highlight"
+                    ? "bg-clay-50/50 dark:bg-clay-950/20 border-clay-300 dark:border-clay-800"
+                    : "bg-surface border-rule",
+                ]}
+              >
+                {sec.callout.badge && (
+                  <span
+                    class:list={[
+                      "inline-block rounded-md px-2.5 py-1 text-xs font-semibold uppercase tracking-wider mb-2",
+                      sec.callout.type === "highlight"
+                        ? "bg-clay-600 text-white"
+                        : "bg-quill-gray-200 dark:bg-quill-gray-800 text-heading",
+                    ]}
+                  >
+                    {sec.callout.badge}
+                  </span>
+                )}
+                <h4 class:list={["text-base font-semibold text-heading mb-2"]}>
+                  {sec.callout.title}
+                </h4>
+                <p
+                  class:list={[
+                    "text-sm sm:text-base leading-relaxed text-copy",
+                  ]}
+                >
+                  {sec.callout.text}
+                </p>
+              </div>
+            )}
+          </section>
+        ))
+      }
+
+      <!-- Contact Information Card -->
+      <section
+        id="contact"
+        class:list={[
+          "scroll-mt-28 rounded-2xl bg-surface p-6 sm:p-8 border border-rule",
+        ]}
+      >
+        <span
+          class:list={[
+            "inline-block rounded-full bg-clay-600 text-white px-3 py-1 text-xs font-medium uppercase tracking-wider mb-4",
+          ]}
+        >
+          {locale === "ar" ? "قنوات التواصل الرسمية" : "Official Channels"}
+        </span>
+
+        <h2 class:list={["text-2xl font-light text-heading mb-3"]}>
+          {p.contactBox.title}
+        </h2>
+
+        <p class:list={["text-base leading-relaxed text-copy mb-6"]}>
+          {p.contactBox.description}
+        </p>
+
+        <div
+          class:list={[
+            "space-y-4 border-t border-rule pt-6 text-sm sm:text-base",
+          ]}
+        >
+          <div>
+            <span
+              class:list={[
+                "text-xs uppercase font-semibold text-muted block mb-1",
+              ]}
+            >
+              {locale === "ar" ? "الجهة المسؤولة" : "Responsible Entity"}
+            </span>
+            <span class:list={["font-medium text-heading"]}>
+              {p.contactBox.entityName}
+            </span>
+          </div>
+
+          <div>
+            <span
+              class:list={[
+                "text-xs uppercase font-semibold text-muted block mb-1",
+              ]}
+            >
+              {p.contactBox.addressLabel}
+            </span>
+            <span class:list={["text-copy"]}>
+              {p.contactBox.address}
+            </span>
+          </div>
+
+          <div class:list={["grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2"]}>
+            <div class:list={["rounded-xl bg-page p-4 border border-rule"]}>
+              <span
+                class:list={[
+                  "text-xs uppercase font-semibold text-muted block mb-1",
+                ]}
+              >
+                {p.contactBox.emailLabel}
+              </span>
+              <a
+                href={`mailto:${p.contactBox.email}`}
+                class:list={[
+                  "font-mono text-sm sm:text-base text-clay-600 hover:underline font-semibold",
+                ]}
+                dir="ltr"
+              >
+                {p.contactBox.email}
+              </a>
+            </div>
+
+            <div class:list={["rounded-xl bg-page p-4 border border-rule"]}>
+              <span
+                class:list={[
+                  "text-xs uppercase font-semibold text-muted block mb-1",
+                ]}
+              >
+                {p.contactBox.phoneLabel}
+              </span>
+              <a
+                href={`tel:${p.contactBox.phone}`}
+                class:list={[
+                  "font-mono text-sm sm:text-base text-clay-600 hover:underline font-semibold",
+                ]}
+                dir="ltr"
+              >
+                {p.contactBox.phone}
+              </a>
+            </div>
+          </div>
+
+          <div class:list={["rounded-xl bg-page p-4 border border-rule mt-4"]}>
+            <span
+              class:list={[
+                "text-xs uppercase font-semibold text-muted block mb-1",
+              ]}
+            >
+              {p.contactBox.authorityLabel}
+            </span>
+            <div
+              class:list={["flex flex-wrap items-center justify-between gap-2"]}
+            >
+              <span class:list={["text-sm text-copy"]}>
+                {p.contactBox.authorityText}
+              </span>
+              {
+                p.contactBox.authorityUrl && (
+                  <a
+                    href={p.contactBox.authorityUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class:list={[
+                      "text-xs text-clay-600 hover:underline font-medium inline-flex items-center gap-1",
+                    ]}
+                  >
+                    <span>
+                      {locale === "ar" ? "زيارة البوابة" : "Visit Portal"}
+                    </span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                )
+              }
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   </div>
-</section>
+</article>

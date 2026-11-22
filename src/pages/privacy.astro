@@ -9,6 +9,10 @@ const content = getContent("ar");
 <Layout
   title={`${content.privacy.title} | ${content.footer.tagline}`}
   description={content.privacy.intro}
+  breadcrumbs={[
+    { name: content.ui.home, path: "/" },
+    { name: content.privacy.title, path: "/privacy/" },
+  ]}
 >
   <PrivacyPage content={content} />
 </Layout>
