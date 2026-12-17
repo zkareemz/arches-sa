@@ -20,6 +20,13 @@
         ]
       },
       {
+        "source": "/profile/*.pdf",
+        "headers": [
+          { "key": "Content-Disposition", "value": "inline" },
+          { "key": "Cache-Control", "value": "public, max-age=3600" }
+        ]
+      },
+      {
         "source": "/background*.@(jpg|mp4|webm)",
         "headers": [
           {
