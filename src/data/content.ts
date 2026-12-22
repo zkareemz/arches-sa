@@ -1024,13 +1024,25 @@ export function getContent(locale: string | undefined): SiteContent {
 
 export const SITE_URL = "https://arches.sa";
 
-/** PLACEHOLDERS — each url is the platform homepage; swap in the Arches account URL. */
+/** Official Arches accounts. LinkedIn is omitted until its URL is available (icon is ready in Footer.astro). */
 export const SOCIAL_LINKS = [
-  { id: "instagram", name: "Instagram", url: "https://www.instagram.com/" },
-  { id: "snapchat", name: "Snapchat", url: "https://www.snapchat.com/" },
-  { id: "x", name: "X", url: "https://x.com/" },
-  { id: "linkedin", name: "LinkedIn", url: "https://www.linkedin.com/" },
-  { id: "youtube", name: "YouTube", url: "https://www.youtube.com/" },
+  {
+    id: "instagram",
+    name: "Instagram",
+    url: "https://www.instagram.com/archesksa/",
+  },
+  {
+    id: "snapchat",
+    name: "Snapchat",
+    url: "https://www.snapchat.com/add/archesksa",
+  },
+  { id: "x", name: "X", url: "https://x.com/archesksa" },
+  { id: "tiktok", name: "TikTok", url: "https://www.tiktok.com/@archesksa" },
+  {
+    id: "youtube",
+    name: "YouTube",
+    url: "https://www.youtube.com/@user-mu6lx1kt7d/shorts",
+  },
 ] as const;
 
 export function servicePath(slug: string, locale: string = "ar"): string {
