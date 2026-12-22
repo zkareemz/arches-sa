@@ -207,6 +207,7 @@ export interface SiteContent {
   footer: {
     tagline: string;
     rights: string;
+    socialLabel: string;
   };
 }
 
@@ -613,6 +614,7 @@ const ar: SiteContent = {
   footer: {
     tagline: "شركة أقواس للاستشارات الهندسية",
     rights: "جميع الحقوق محفوظة",
+    socialLabel: "حساباتنا على وسائل التواصل الاجتماعي",
   },
 };
 
@@ -1010,6 +1012,7 @@ const en: SiteContent = {
   footer: {
     tagline: "Arches Engineering Consultancy",
     rights: "All rights reserved",
+    socialLabel: "Our social media accounts",
   },
 };
 
@@ -1020,6 +1023,15 @@ export function getContent(locale: string | undefined): SiteContent {
 }
 
 export const SITE_URL = "https://arches.sa";
+
+/** PLACEHOLDERS — each url is the platform homepage; swap in the Arches account URL. */
+export const SOCIAL_LINKS = [
+  { id: "instagram", name: "Instagram", url: "https://www.instagram.com/" },
+  { id: "snapchat", name: "Snapchat", url: "https://www.snapchat.com/" },
+  { id: "x", name: "X", url: "https://x.com/" },
+  { id: "linkedin", name: "LinkedIn", url: "https://www.linkedin.com/" },
+  { id: "youtube", name: "YouTube", url: "https://www.youtube.com/" },
+] as const;
 
 export function servicePath(slug: string, locale: string = "ar"): string {
   return `${locale === "en" ? "/en" : ""}/services/${slug}/`;

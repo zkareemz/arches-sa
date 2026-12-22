@@ -1,8 +1,13 @@
 ---
 import type { SiteContent } from "../data/content";
 
+import InstagramIcon from "../assets/instagram.svg";
+import LinkedinIcon from "../assets/linkedin.svg";
 import Logo from "../assets/logo.svg";
-import { servicePath } from "../data/content";
+import SnapchatIcon from "../assets/snapchat.svg";
+import XIcon from "../assets/x.svg";
+import YoutubeIcon from "../assets/youtube.svg";
+import { servicePath, SOCIAL_LINKS } from "../data/content";
 
 interface Props {
   content: SiteContent;
@@ -11,6 +16,13 @@ interface Props {
 const { content } = Astro.props;
 const { contact, footer } = content;
 const year = new Date().getFullYear();
+const socialIcons = {
+  instagram: InstagramIcon,
+  snapchat: SnapchatIcon,
+  x: XIcon,
+  linkedin: LinkedinIcon,
+  youtube: YoutubeIcon,
+};
 ---
 
 <footer class:list={["bg-ink-950", "text-quill-gray-300"]}>
@@ -30,11 +42,49 @@ const year = new Date().getFullYear();
         "justify-between",
       ]}
     >
-      <div class:list={["flex", "flex-col", "gap-4"]}>
+      <div class:list={["flex", "shrink-0", "flex-col", "gap-4"]}>
         <Logo
-          class:list={["h-9", "w-auto", "text-quill-gray-500"]}
+          class:list={["h-9", "w-auto", "self-start", "text-quill-gray-500"]}
           aria-hidden="true"
         />
+        <ul
+          aria-label={footer.socialLabel}
+          class:list={[
+            "-ms-3",
+            "flex",
+            "max-w-33",
+            "flex-wrap",
+            "sm:max-w-none",
+            "sm:flex-nowrap",
+          ]}
+        >
+          {
+            SOCIAL_LINKS.map(({ id, name, url }) => {
+              const Icon = socialIcons[id];
+              return (
+                <li>
+                  <a
+                    href={url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={name}
+                    class:list={[
+                      "flex",
+                      "size-11",
+                      "items-center",
+                      "justify-center",
+                      "text-quill-gray-400",
+                      "transition-colors",
+                      "hover:text-quill-gray-50",
+                    ]}
+                  >
+                    <Icon class:list={["size-5"]} aria-hidden="true" />
+                  </a>
+                </li>
+              );
+            })
+          }
+        </ul>
       </div>
       <nav aria-label={content.services.title}>
         <ul
