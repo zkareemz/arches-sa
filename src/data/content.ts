@@ -505,6 +505,14 @@ const ar: SiteContent = {
     nextVideo: "الفيديو التالي",
     videos: [
       {
+        id: "mhdJTyZBMUg",
+        slug: "king-fahd-district-villa",
+        title: "فيلا حي الملك فهد",
+        description: "شاهدوا لمحة عن مشروع فيلا حي الملك فهد من أعمال أقواس.",
+        published: true,
+        publishedAt: "2026-12-30",
+      },
+      {
         id: "ARJs46guKLc",
         slug: "alsulimania-villa",
         title: "فيلا السليمانية",
@@ -895,6 +903,15 @@ const en: SiteContent = {
     previousVideo: "Previous video",
     nextVideo: "Next video",
     videos: [
+      {
+        id: "mhdJTyZBMUg",
+        slug: "king-fahd-district-villa",
+        title: "King Fahd District Villa",
+        description:
+          "A short film featuring the King Fahd District Villa project by Arches.",
+        published: true,
+        publishedAt: "2026-12-30",
+      },
       {
         id: "ARJs46guKLc",
         slug: "alsulimania-villa",
